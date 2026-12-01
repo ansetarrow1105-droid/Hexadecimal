@@ -1,0 +1,83 @@
+:root {
+  --bg: #07080c;
+  --card: #10121a;
+  --text: #e8e9ee;
+  --muted: #9a9fb0;
+  --gold: #d4af37;
+  --blue: #3ea0ff;
+  --border: #23273a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("uniform.jpg") center / contain no-repeat;
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 0;
+}
+header, main, footer { position: relative; z-index: 1; }
+.container { width: min(1050px, 92%); margin: auto; }
+
+header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(7, 8, 12, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; flex-wrap: wrap; gap: .6rem; }
+.logo { color: var(--gold); font-weight: 800; letter-spacing: 1px; text-decoration: none; text-shadow: 0 0 12px rgba(212,175,55,.5); }
+nav a { color: var(--muted); text-decoration: none; margin-left: 1.3rem; font-weight: 600; transition: .2s; }
+nav a:hover, nav a.active { color: var(--blue); text-shadow: 0 0 10px rgba(62,160,255,.7); }
+
+.hero { padding: 5rem 0 4rem; display: grid; grid-template-columns: 1.2fr .8fr; gap: 3rem; align-items: center; }
+.tag { color: var(--blue); font-weight: 700; letter-spacing: 2px; font-size: .85rem; text-transform: uppercase; }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.15; margin: .8rem 0; }
+.hero h1 span { color: var(--gold); text-shadow: 0 0 20px rgba(212,175,55,.45); }
+.hero p { color: var(--muted); max-width: 520px; margin-bottom: 1.8rem; }
+.photo { display: flex; justify-content: center; }
+.photo img {
+  width: min(320px, 80%); aspect-ratio: 4/5; object-fit: cover;
+  border-radius: 20px; border: 2px solid var(--gold);
+  box-shadow: 0 0 30px rgba(212,175,55,.3), 0 0 60px rgba(62,160,255,.2);
+}
+
+.btn { display: inline-block; padding: .85rem 1.6rem; border-radius: 999px; font-weight: 700; text-decoration: none; margin-right: .7rem; margin-bottom: .6rem; transition: .25s; border: 1px solid transparent; cursor: pointer; font-size: 1rem; }
+.btn-gold { background: var(--gold); color: #000; box-shadow: 0 0 20px rgba(212,175,55,.45); }
+.btn-blue { background: transparent; color: var(--blue); border-color: var(--blue); }
+.btn:hover { transform: translateY(-3px); box-shadow: 0 0 25px rgba(62,160,255,.5); }
+
+.page-title { padding: 3.5rem 0 1.5rem; }
+.page-title h2 { font-size: 2.3rem; color: var(--gold); text-shadow: 0 0 15px rgba(212,175,55,.4); }
+.page-title p { color: var(--muted); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.3rem; padding-bottom: 3rem; }
+.card { background: rgba(16,18,26,.92); border: 1px solid var(--border); border-radius: 16px; padding: 1.6rem; transition: .25s; }
+.card:hover { border-color: var(--blue); box-shadow: 0 0 25px rgba(62,160,255,.25); transform: translateY(-4px); }
+.card h3 { color: var(--blue); margin-bottom: .6rem; }
+.card p, .card li { color: var(--muted); }
+.card ul { padding-left: 1.2rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+.chip { padding: .35rem .8rem; border: 1px solid var(--gold); color: var(--gold); border-radius: 999px; font-size: .85rem; font-weight: 600; }
+
+form { display: grid; gap: 1rem; padding-bottom: 3rem; }
+input, textarea { width: 100%; padding: .9rem 1rem; background: var(--card); border: 1px solid var(--border); border-radius: 10px; color: var(--text); font: inherit; }
+input:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 12px rgba(62,160,255,.4); }
+
+footer { border-top: 1px solid var(--border); text-align: center; padding: 1.4rem 0; color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; text-align: center; padding-top: 3rem; }
+  .hero p { margin-inline: auto; }
+  .photo { order: -1; }
+  nav a { margin: 0 .6rem 0 0; }
+}
